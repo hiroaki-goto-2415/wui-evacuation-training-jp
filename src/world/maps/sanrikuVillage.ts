@@ -208,14 +208,14 @@ export function buildSanrikuVillage(): MapDefinition {
   const shelters: Shelter[] = [
     { id: 'shelterN', name: '北浜公民館', nodeId: 'shelterN', note: '北の入り江。県道（北）か裏山の山道で向かう', emergency: false },
     { id: 'shelterS', name: '南浜小学校', nodeId: 'shelterS', note: '南の入り江。県道（南）で向かう', emergency: false },
-    { id: 'shelterI', name: '内陸の体育館', nodeId: 'shelterI', note: '谷の奥。谷底の畑沿いを進む', emergency: false },
+    { id: 'shelterI', name: '内陸の体育館', nodeId: 'shelterI', note: '谷の奥。谷底の畑沿いを進む', emergency: false, labelAt: 'above' },
     { id: 'townN', name: '北隣の町の中学校', nodeId: 'townN', note: `尾根を二つ越えた北隣の町${wide}。県道（北）を北浜のさらに先へ`, emergency: false },
     { id: 'townS', name: '南隣の町の体育館', nodeId: 'townS', note: `尾根を二つ越えた南隣の町${wide}。県道（南）を南浜のさらに先へ`, emergency: false },
-    { id: 'townW', name: '内陸の町の市民センター', nodeId: 'townW', note: `峠を二つ越えた内陸の町${wide}。谷沿いの市道から峠道へ`, emergency: false },
-    { id: 'port', name: '港の岸壁', nodeId: 'port', note: '屋外の緊急的な避難場所。背後に林の斜面があり、煙や熱にさらされることがある', emergency: true },
+    { id: 'townW', name: '内陸の町の市民センター', nodeId: 'townW', note: `峠を二つ越えた内陸の町${wide}。谷沿いの市道から峠道へ`, emergency: false, labelAt: 'below-right' },
+    { id: 'port', name: '港の岸壁', nodeId: 'port', note: '屋外の緊急的な避難場所。背後に林の斜面があり、煙や熱にさらされることがある', emergency: true, labelAt: 'below' },
   ];
   const outingPlaces: OutingPlace[] = [
-    { id: 'farm', name: '谷の畑', nodeId: 'farm' },
+    { id: 'farm', name: '谷の畑', nodeId: 'farm', labelAt: 'below' },
     { id: 'port', name: '港', nodeId: 'port' },
   ];
 

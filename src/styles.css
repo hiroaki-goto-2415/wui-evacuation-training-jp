@@ -171,3 +171,26 @@ table.branch td.cue-cell { max-width: 320px; }
 .lead { font-size: 18px; }
 .play h3 { font-size: 19px; }
 .log { font-size: 15.5px; }
+
+/* 地図の文字・避難所の印を HTML で重ねる（D-021）。画面上の大きさは地図の縮尺によらず一定 */
+.map-frame { position: relative; display: block; line-height: 1.2; }
+.map-overlay .map-frame { display: inline-block; }
+.map-labels { position: absolute; inset: 0; pointer-events: none; }
+.map-pin, .map-label { position: absolute; white-space: nowrap; }
+.map-pin.shelter { width: 22px; height: 22px; transform: translate(-50%, calc(-100% - 6px)); border-radius: 50%; background: #1f6feb; border: 2px solid #fff; box-shadow: 0 0 0 1px #0b3d91; color: #fff; font: bold 13px/18px sans-serif; text-align: center; }
+.map-label { font: bold 16px sans-serif; color: #111; background: rgba(255, 255, 255, 0.88); border-radius: 4px; padding: 1px 5px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+/* 印は地点の真上に立てる（地点の人・車の印を隠さない）。左右の名前は印の高さにそろえる */
+.map-pin.shelter::after { content: ''; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 5px solid transparent; border-top: 7px solid #fff; }
+.map-label.right { transform: translate(15px, calc(-50% - 17px)); }
+.map-label.left { transform: translate(calc(-100% - 15px), calc(-50% - 17px)); }
+.map-pin.shelter.flip { transform: translate(-50%, 6px); }
+.map-pin.shelter.flip::after { top: auto; bottom: 100%; border-top: 5px solid transparent; border-bottom: 7px solid #fff; }
+.map-label.right.flip { transform: translate(15px, calc(-50% + 17px)); }
+.map-label.left.flip { transform: translate(calc(-100% - 15px), calc(-50% + 17px)); }
+.map-label.below { transform: translate(-50%, 13px); }
+.map-label.above { transform: translate(-50%, calc(-100% - 36px)); }
+.map-label.below-right { transform: translate(-11px, 13px); }
+.map-label.home { transform: translate(calc(-100% - 8px), calc(-100% - 6px)); }
+.legend, .debrief .legend { font-size: 16px; }
+.lg-shelter::before { content: '避'; width: 18px; height: 18px; color: #fff; font: bold 11px/18px sans-serif; text-align: center; vertical-align: -3px; }
+.lg-home::before { background: transparent; border: 2px solid #111; border-radius: 0; box-sizing: border-box; }

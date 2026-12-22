@@ -4,7 +4,8 @@ import { LABELS, presetOf, startHourOf, type ScenarioAxis } from '../game/Scenar
 import type { EvacuationTrial } from '../scoring/BranchAnalyzer';
 import type { MapDefinition } from '../world/MapDefinition';
 import { clockText, el } from './dom';
-import { MapRenderer, historyLayer, type Marker } from './MapRenderer';
+import { historyLayer, type MapRenderer, type Marker } from './MapRenderer';
+import { MapView } from './MapView';
 
 /** 振り返り画面: 状況の記述・条件の公開・タイムラプス・分岐比較（D-008, D-019） */
 export class DebriefView {
@@ -30,13 +31,13 @@ export class DebriefView {
   }
 
   render(): void {
-    const canvas = el('canvas', { className: 'map' });
+    const mapView = new MapView(this.map);
     this.root.replaceChildren(
       el('section', { className: 'debrief' }, [
         el('h2', { text: '振り返り' }),
         el('div', { className: 'debrief-grid' }, [
           el('div', {}, [this.outcomeCard(), this.communityCard(), this.scenarioCard()]),
-          el('div', {}, [canvas, this.replayControls(), this.replayLegend()]),
+          el('div', {}, [mapView.element, this.replayControls(), this.replayLegend()]),
         ]),
         this.timelineCard(),
         this.lessonsCard(),
@@ -49,7 +50,7 @@ export class DebriefView {
         ]),
       ]),
     );
-    this.renderer = new MapRenderer(canvas, this.map);
+    this.renderer = mapView.renderer;
     this.seek(this.d.summary.endMinute);
   }
 
@@ -201,6 +202,8 @@ export class DebriefView {
   private replayLegend(): HTMLElement {
     return el('div', { className: 'legend' }, [
       el('span', { className: 'lg lg-player', text: 'あなた（白線は移動の軌跡）' }),
+      el('span', { className: 'lg lg-shelter', text: '避難所' }),
+      el('span', { className: 'lg lg-home', text: '自宅' }),
       el('span', { className: 'lg lg-resident', text: '住民' }),
       el('span', { className: 'lg lg-fire', text: '燃焼中' }),
       el('span', { className: 'lg lg-burned', text: '焼損' }),

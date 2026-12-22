@@ -11,12 +11,17 @@ export interface Shelter {
   readonly note: string;
   /** 緊急的な避難場所（港など）。「安全に出発できた時刻」の判定には使わない */
   readonly emergency: boolean;
+  /** 地図上で名前を置く位置（省略時は印の左右の空いている側）（D-021） */
+  readonly labelAt?: LabelPlacement;
 }
+
+export type LabelPlacement = 'left' | 'right' | 'above' | 'below' | 'below-right';
 
 export interface OutingPlace {
   readonly id: 'farm' | 'port';
   readonly name: string;
   readonly nodeId: string;
+  readonly labelAt?: LabelPlacement;
 }
 
 export interface HouseSpec {

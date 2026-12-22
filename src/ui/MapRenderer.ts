@@ -90,24 +90,7 @@ export class MapRenderer {
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 2;
     ctx.strokeRect(home.x * CELL_PX, home.y * CELL_PX, CELL_PX, CELL_PX);
-    // 避難先
-    ctx.font = 'bold 12px sans-serif';
-    for (const s of this.map.shelters) {
-      const n = g.xy(this.map.roads.node(s.nodeId).cell);
-      ctx.fillStyle = '#1f6feb';
-      ctx.beginPath();
-      ctx.arc(n.x * CELL_PX + CELL_PX / 2, n.y * CELL_PX + CELL_PX / 2, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText('避', n.x * CELL_PX - 2, n.y * CELL_PX + 9);
-      drawLabel(ctx, s.name, n.x * CELL_PX + 10, n.y * CELL_PX + 4, n.x > g.width * 0.6 ? 'right' : 'left');
-    }
-    drawLabel(ctx, '自宅', home.x * CELL_PX - 4, home.y * CELL_PX - 4, 'right');
-    for (const p of this.map.outingPlaces) {
-      if (p.id === 'port') continue;
-      const n = g.xy(this.map.roads.node(p.nodeId).cell);
-      drawLabel(ctx, p.name, n.x * CELL_PX + 6, n.y * CELL_PX + 14, 'left');
-    }
+    // 避難先・地名の文字と印は MapView が HTML で重ねる（D-021）
     return c;
   }
 

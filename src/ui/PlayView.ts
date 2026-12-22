@@ -6,7 +6,8 @@ import type { CrewSighting, Mover } from '../game/Simulation';
 import { el, clockText } from './dom';
 import { assertDefined } from '../core/errors';
 import { FirstPersonView } from './FirstPersonView';
-import { MapRenderer, type FireLayer, type Marker } from './MapRenderer';
+import type { MapRenderer, FireLayer, Marker } from './MapRenderer';
+import { MapView } from './MapView';
 import { startHourOf } from '../game/Scenario';
 
 const GROUP_TITLE: Readonly<Record<OptionGroup, string>> = {
@@ -91,7 +92,7 @@ export class PlayView {
   }
 
   start(): void {
-    const canvas = el('canvas', { className: 'map map-app' });
+    const mapView = new MapView(this.session.simulation.map);
     const fpv = el('canvas', { className: 'fpv' });
     this.headingBar = el('div', { className: 'heading-bar' });
     this.panel = el('div', { className: 'panel' });
@@ -101,9 +102,9 @@ export class PlayView {
         el('div', { className: 'map-wrap' }, [fpv, this.headingBar]),
         el('div', { className: 'side' }, [this.panel, el('h3', { text: '情報の記録' }), this.logBox]),
       ]),
-      this.buildMapOverlay(canvas),
+      this.buildMapOverlay(mapView.element),
     );
-    this.renderer = new MapRenderer(canvas, this.session.simulation.map);
+    this.renderer = mapView.renderer;
     this.view = new FirstPersonView(fpv);
     this.renderHeadingBar();
     this.draw();
@@ -111,14 +112,14 @@ export class PlayView {
   }
 
   /** 地図アプリ（重ね表示）。火災の情報は表示しない */
-  private buildMapOverlay(canvas: HTMLCanvasElement): HTMLElement {
+  private buildMapOverlay(mapFrame: HTMLElement): HTMLElement {
     const overlay = el('div', { className: 'map-overlay hidden' }, [
       el('div', { className: 'sheet' }, [
         el('div', { className: 'sheet-head' }, [
           el('h3', { text: '地図アプリ（火災の情報は表示されません）' }),
           el('button', { className: 'btn tiny', text: '閉じる（Esc）', onClick: () => this.closeMap() }),
         ]),
-        canvas,
+        mapFrame,
         this.legend(),
       ]),
     ]);
@@ -146,7 +147,8 @@ export class PlayView {
   private legend(): HTMLElement {
     return el('div', { className: 'legend' }, [
       el('span', { className: 'lg lg-player', text: 'あなた' }),
-      el('span', { className: 'lg lg-shelter', text: '避難先' }),
+      el('span', { className: 'lg lg-shelter', text: '避難所' }),
+      el('span', { className: 'lg lg-home', text: '自宅' }),
       el('span', { className: 'note', text: '※ 火災の様子は景色（あなたの目に見える範囲）でしか分かりません' }),
     ]);
   }
